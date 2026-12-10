@@ -1,0 +1,26 @@
+# Ambiente / segredos
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Evidencias e logs gerados em runtime
+evidencias/*
+!evidencias/.gitkeep
+logs/
+
+# Material do teste (nao versionar)
+*.pdf
+
+# IDE
+.vscode/
+.idea/
