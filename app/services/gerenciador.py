@@ -84,9 +84,16 @@ class GerenciadorExecucoes:
 
     # ------------------------------------------------------------------ internos
     def _adquirir(self, origem: OrigemExecucao) -> Execucao:
+        # Caminho rápido: recusa sem tentar o INSERT (no PostgreSQL um INSERT que viola o índice
+        # ainda consome um valor da sequence e deixaria lacunas no IDExecucao). NÃO é a garantia:
+        # entre esta leitura e o INSERT outra execução pode começar — quem decide é o índice único.
+        id_conflito = self.em_andamento()
+        if id_conflito is not None:
+            self._registrar_recusa(origem, id_conflito)
+            raise ExecucaoEmAndamentoErro(id_conflito)
+
         # Duas tentativas: se o conflito era com uma execução que terminou nesse meio-tempo,
         # a segunda inserção passa; se continua em andamento, é recusa legítima.
-        id_conflito: int | None = None
         for _ in range(2):
             try:
                 with sessao_transacional(self._sessoes) as sessao:

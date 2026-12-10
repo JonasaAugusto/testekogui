@@ -34,7 +34,10 @@ testpaths = ["tests"]
 markers = [
     "e2e: testes que abrem um Chrome real contra uma página fake local (exigem Chrome instalado)",
 ]
-filterwarnings = ["ignore::DeprecationWarning:selenium.*"]
+filterwarnings = [
+    "ignore::DeprecationWarning:selenium.*",
+    "ignore:Using `httpx` with `starlette.testclient`",
+]
 
 [tool.ruff]
 line-length = 110
