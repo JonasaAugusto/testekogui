@@ -1,9 +1,13 @@
 # State
 
-- **Current phase:** 1–4 (executadas em sequência na mesma sessão)
-- **Started:** 2026-12-10
+- **Status:** Fases 1-4 concluídas em 2026-12-10
 - **Deadline:** 2026-12-14
 
-## Notes
-- Pesquisa de domínio feita diretamente na plataforma (HTML/JS de `/`, `/agendamento`, OpenAPI) em vez dos 4 agentes de pesquisa genérica.
-- Usuário pediu fechamento completo do código na mesma sessão; fases implementadas inline com commits por camada.
+## Validação
+- Execução real via Docker: 10/10 SUCESSO em 33 s; fila Pendentes=0/Removidos=10; 10 agendamentos corretos na plataforma.
+- 202/409 verificados ao vivo; 58 testes (inclui 7 E2E com Chrome real) verdes.
+
+## Pendências do usuário
+- Observar uma execução AGENDADA real (30 min de API no ar).
+- git push para https://github.com/JonasaAugusto/testekogui
+- Fila deve terminar zerada se for resetada para demonstração.
