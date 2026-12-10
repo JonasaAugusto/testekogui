@@ -24,3 +24,12 @@ logs/
 # IDE
 .vscode/
 .idea/
+
+# Material pessoal de preparacao (nao publicar)
+BRIEFING_TECNICO.md
+
+# Bancos locais / artefatos
+*.db
+*.sqlite3
+.env.*
+!.env.example
