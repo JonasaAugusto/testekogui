@@ -1,0 +1,12 @@
+.git
+.venv
+.env
+.planning
+.pytest_cache
+.ruff_cache
+**/__pycache__
+evidencias
+logs
+tests
+*.pdf
+BRIEFING_TECNICO.md

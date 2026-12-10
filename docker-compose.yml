@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?defina POSTGRES_USER no .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+      POSTGRES_DB: ${POSTGRES_DB:?defina POSTGRES_DB no .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_PORTA_HOST:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      # Dentro da rede do compose o banco é o serviço "db" (sobrescreve o DATABASE_URL local do .env).
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      RPA_HEADLESS: "true"
+      LOG_FORMATO: json
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${API_PORTA_HOST:-8000}:8000"
+    volumes:
+      - ./evidencias:/app/evidencias
+      - ./logs:/app/logs
+    shm_size: "1gb" # Chromium usa /dev/shm; o padrão de 64MB derruba abas
+    restart: unless-stopped
+
+volumes:
+  pgdata:
