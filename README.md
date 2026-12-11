@@ -157,6 +157,20 @@ Falha em um paciente vira `ExecucaoItem` com `Status=FALHA`, `MensagemErro`, `Te
 | Backoff da API da plataforma via `threading.Event.wait` | Retentativa de rede/5xx com backoff exponencial, interrompível no desligamento (não é sincronização de UI). |
 | PostgreSQL no compose; SQLite nos testes | Mesmo modelo e migration (Alembic) nos dois; testes rodam sem Docker. |
 
+### Bibliotecas auxiliares (justificativa)
+
+Além da stack obrigatória (Python, Selenium, FastAPI, APScheduler):
+
+| Biblioteca | Por quê |
+|---|---|
+| `uvicorn` | Servidor ASGI padrão para rodar o FastAPI. |
+| `SQLAlchemy 2.0` | ORM tipado; o mesmo modelo serve PostgreSQL (produção) e SQLite (testes). |
+| `alembic` | Migrations versionadas — atende "estrutura criada por migrations" (seção 05). |
+| `psycopg[binary]` | Driver PostgreSQL (psycopg 3) usado pelo SQLAlchemy. |
+| `pydantic-settings` | Lê e **valida** as variáveis de ambiente na inicialização (GUID, URLs, números); falha cedo com mensagem clara. |
+| `httpx` | Cliente HTTP da API da fila com timeout e *transport* injetável (testes sem rede). Já é dependência do `TestClient` do FastAPI. |
+| `pytest`, `ruff` (dev) | Testes automatizados (D4) e lint/format. |
+
 ### Extensões ao modelo da seção 06
 
 - **`ExecucaoRecusada`** (`IDExecucaoRecusada`, `Origem`, `RecusadoEm`, `IDExecucaoEmAndamento`,
