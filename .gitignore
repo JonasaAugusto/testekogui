@@ -33,3 +33,7 @@ BRIEFING_TECNICO.md
 *.sqlite3
 .env.*
 !.env.example
+
+# Prints/capturas soltas na raiz (podem conter dados pessoais)
+/*.png
+/*.jpg
