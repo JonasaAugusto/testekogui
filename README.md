@@ -17,6 +17,41 @@ execução e cada paciente registrados em **PostgreSQL**.
 
 ---
 
+## Início rápido (do zero, só com Docker)
+
+```bash
+# 1. Baixar o projeto
+git clone https://github.com/JonasaAugusto/testekogui.git
+cd testekogui
+
+# 2. Configurar: copiar o modelo e preencher HEXA_PROTOCOLO (o resto já vem pronto)
+cp .env.example .env            # Windows (cmd): copy .env.example .env
+
+# 3. Subir PostgreSQL + API + robô (Chromium headless). As migrations rodam sozinhas.
+docker compose up -d --build
+curl http://localhost:8000/saude        # {"Status":"OK"}
+# Swagger: http://localhost:8000/docs   | o job de 30 min já está ativo
+
+# 4. (Opcional) A fila do protocolo foi entregue VAZIA (todos já agendados).
+#    Para ver o robô agendar de novo, devolva os 10 itens à fila:
+docker compose exec api python -m app.cli resetar
+
+# 5. Disparar uma execução manual (202) — disparar de novo em seguida devolve 409
+curl -X POST http://localhost:8000/execucoes
+
+# 6. Acompanhar e conferir
+docker compose logs -f api                      # logs por paciente (IDExecucao, Ordem, Paciente)
+curl http://localhost:8000/execucoes/1          # Status, totais e Itens (troque 1 pelo IDExecucao retornado)
+curl http://localhost:8000/metricas
+docker compose exec api python -m app.cli fila  # ao final: Pendentes=0 Removidos=10
+
+# 7. Desligar
+docker compose down             # "down -v" apaga também o banco local de execuções
+```
+
+Uma execução completa com 10 pacientes leva cerca de 35 s. Os detalhes de cada passo estão
+nas seções abaixo.
+
 ## 1. Pré-requisitos
 
 - **Docker** + Docker Compose (caminho recomendado), **ou**
